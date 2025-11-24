@@ -1,0 +1,29 @@
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// POST /chat endpoint
+app.post("/chat", (req, res) => {
+  const userMessage = req.body.message?.toLowerCase() || "";
+
+  let reply = "";
+
+  if (userMessage.includes("hello")) {
+    reply = "Hi! How can I help you?";
+  } else if (userMessage.includes("bye")) {
+    reply = "Goodbye!";
+  } else {
+    reply = `I received your message: ${req.body.message}`;
+  }
+
+  res.json({ reply });
+});
+
+// Start server
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
